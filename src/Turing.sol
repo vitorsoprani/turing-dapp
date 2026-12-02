@@ -90,10 +90,7 @@ contract Turing is ERC20 {
         require(voting, "A votacao esta pausada");
 
         string memory voterCodinome = codinomes[msg.sender];
-        require(
-            bytes(voterCodinome).length > 0 && users[voterCodinome] == msg.sender,
-            "Usuario nao autorizado"
-        );
+        require(bytes(voterCodinome).length > 0 && users[voterCodinome] == msg.sender, "Usuario nao autorizado");
 
         address candidateAddr = users[codinome];
         require(candidateAddr != address(0), "Codinome de destino nao cadastrado");

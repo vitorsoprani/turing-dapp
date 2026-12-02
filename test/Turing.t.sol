@@ -279,10 +279,8 @@ contract TuringTest is Test {
     }
 
     function test_Vote_Awards1TuringBonusEvery10Votes() public {
-        string[10] memory candidatos = [
-            "cand1", "cand2", "cand3", "cand4", "cand5",
-            "cand6", "cand7", "cand8", "cand9", "cand10"
-        ];
+        string[10] memory candidatos =
+            ["cand1", "cand2", "cand3", "cand4", "cand5", "cand6", "cand7", "cand8", "cand9", "cand10"];
 
         for (uint256 i = 0; i < 10; i++) {
             turing.updateUser(candidatos[i], address(uint160(0x1000 + i)));
