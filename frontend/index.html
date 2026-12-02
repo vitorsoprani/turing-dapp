@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turing dApp — Votação de Projetos</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Turing (TUR) — Votação da Disciplina</h1>
+      <p id="status-rede" class="subtitulo">Aguardando conexão com a MetaMask...</p>
+    </div>
+    <button id="btn-conectar" class="btn-primario">Conectar MetaMask</button>
+  </header>
+
+  <!-- Barra de informações da carteira conectada -->
+  <section id="barra-usuario" class="card info-usuario hidden">
+    <div>
+      <strong>Carteira:</strong> <span id="user-address">-</span><br />
+      <strong>Codinome:</strong> <span id="user-codinome">-</span> |
+      <strong>Perfil:</strong> <span id="user-perfil">-</span>
+    </div>
+    <div class="saldo-destaque">
+      <span>Seu Saldo:</span>
+      <strong id="user-saldo">0 TUR</strong>
+      <small id="user-votos">(0 votos realizados)</small>
+    </div>
+  </section>
+
+  <!-- Mensagens de feedback (carregando, sucesso ou erro do require) -->
+  <div id="alerta-feedback" class="alerta hidden"></div>
+
+  <!-- Status global da votação -->
+  <section class="card status-bar">
+    <span>Status da Votação:</span>
+    <strong id="badge-votacao" class="badge">Desconhecido</strong>
+  </section>
+
+  <main class="grid-principal">
+    <!-- PAINEL 1: USUÁRIOS REGISTRADOS (Votação) -->
+    <section id="painel-votacao" class="card hidden">
+      <h2>Votar em um Projeto</h2>
+      <p class="descricao">
+        Escolha um colega (1 ou 2 Turings por voto). A cada 10 votos realizados, você ganha 1 TUR de bônus.
+      </p>
+
+      <form id="form-vote" class="formulario">
+        <label for="select-vote-codinome">Codinome do Aluno:</label>
+        <select id="select-vote-codinome" required>
+          <option value="">Conecte a carteira para carregar...</option>
+        </select>
+
+        <label for="input-vote-qtd">Quantidade de Turings (1 ou 2):</label>
+        <input type="number" id="input-vote-qtd" min="1" max="2" value="1" required />
+
+        <button type="submit" class="btn-primario">Confirmar Voto</button>
+      </form>
+    </section>
+
+    <!-- PAINEL 2: SUPERUSUÁRIOS (Owner ou Professora) -->
+    <section id="painel-admin" class="card painel-admin hidden">
+      <h2>Painel Administrativo (Superusuário)</h2>
+
+      <div class="controles-votacao">
+        <button id="btn-voting-on" class="btn-sucesso">Ativar Votação (votingOn)</button>
+        <button id="btn-voting-off" class="btn-perigo">Pausar Votação (votingOff)</button>
+      </div>
+
+      <hr />
+
+      <h3>Emitir Turings (issueToken)</h3>
+      <form id="form-issue" class="formulario">
+        <label for="select-issue-codinome">Codinome do Aluno:</label>
+        <select id="select-issue-codinome" required>
+          <option value="">Conecte a carteira para carregar...</option>
+        </select>
+
+        <label for="input-issue-qtd">Quantidade de Turings:</label>
+        <input type="number" id="input-issue-qtd" min="1" value="5" required />
+
+        <button type="submit" class="btn-primario">Emitir Tokens</button>
+      </form>
+    </section>
+
+    <!-- PAINEL 3: RANKING EM TEMPO REAL -->
+    <section class="card card-largo">
+      <div class="cabecalho-ranking">
+        <h2>Ranking de Projetos (Alunos)</h2>
+        <button id="btn-atualizar-ranking" class="btn-secundario">Atualizar Agora</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Posição</th>
+            <th>Codinome</th>
+            <th>Carteira</th>
+            <th>Saldo (TUR)</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-ranking">
+          <tr>
+            <td colspan="4" class="texto-centro">Conecte a MetaMask para carregar o ranking.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Importa o ponto de entrada JavaScript como módulo ES6 -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
